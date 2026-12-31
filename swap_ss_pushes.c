@@ -12,57 +12,56 @@
 
 #include "push_swap.h"
 
-void swap_a(t_stack *stack, int m)
+void	swap_a(t_stack *stack, int m)
 {
 	int	t;
 
 	if (stack->top == NULL || stack->top->next == NULL)
 		return ;
 	t = stack->top->value;
-    stack->top->value = stack->top->next->value;
-    stack->top->next->value = t;
-    t = stack->top->index;
-    stack->top->index = stack->top->next->index;
-    stack->top->next->index = t;
+	stack->top->value = stack->top->next->value;
+	stack->top->next->value = t;
+	t = stack->top->index;
+	stack->top->index = stack->top->next->index;
+	stack->top->next->index = t;
 	if (m == 0)
 	{
-    	write(1, "sa\n",3);
+		write(1, "sa\n", 3);
 		count_op(1);
 	}
 }
 
-void swap_b(t_stack *stack, int m)
+void	swap_b(t_stack *stack, int m)
 {
 	int	t;
 
 	if (stack->top == NULL || stack->top->next == NULL)
 		return ;
 	t = stack->top->value;
-    stack->top->value = stack->top->next->value;
-    stack->top->next->value = t;
-    t = stack->top->index;
-    stack->top->index = stack->top->next->index;
-    stack->top->next->index = t;
+	stack->top->value = stack->top->next->value;
+	stack->top->next->value = t;
+	t = stack->top->index;
+	stack->top->index = stack->top->next->index;
+	stack->top->next->index = t;
 	if (m == 0)
 	{
-    	write(1, "sb\n",3);
+		write(1, "sb\n", 3);
 		count_op(2);
 	}
 }
 
-void  swap_ss(t_stack *a, t_stack *b)
+void	swap_ss(t_stack *a, t_stack *b)
 {
-	swap_a(a,1);
-	swap_b(b,1);
-	write(1, "ss\n",3);
+	swap_a(a, 1);
+	swap_b(b, 1);
+	write(1, "ss\n", 3);
 	count_op(3);
-
 }
 
 void	push_a(t_stack *a, t_stack *b)
 {
 	if (!b->top)
-    	return ;
+		return ;
 	if (push(a, b->top->value) != 0)
 		return ;
 	a->top->index = b->top->index;
@@ -74,8 +73,8 @@ void	push_a(t_stack *a, t_stack *b)
 void	push_b(t_stack *a, t_stack *b)
 {
 	if (!a->top)
-    	return ;
-	if (push (b,a->top->value) != 0)
+		return ;
+	if (push (b, a->top->value) != 0)
 		return ;
 	b->top->index = a->top->index;
 	pop (a);

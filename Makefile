@@ -13,7 +13,7 @@
 NAME = push_swap
 CC = cc
 CF = -Wall -Wextra -Werror
-SRC = push_swap.c radixsort.c reverse.c rotate.c stack.c swap_ss_pushes.c simple.c disorder.c ft_atoi.c adaptive.c bench.c medium.c medium2.c noduplicate.c
+SRC = push_swap.c radixsort.c reverse.c rotate.c stack.c swap_ss_pushes.c simple.c disorder.c ft_atoi.c adaptive.c bench.c medium.c medium2.c noduplicate.c extrafunction.c ft_split.c ft_strdup.c ft_substr.c
 
 OBJ = $(SRC:.c=.o)
 AR = ar

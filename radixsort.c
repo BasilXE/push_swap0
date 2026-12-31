@@ -12,33 +12,39 @@
 
 #include "push_swap.h"
 
-int    radix(t_stack *a, t_stack *b)
+int	radix(t_stack *a, t_stack *b)
 {
-    int i;
-    int	j;
-    int	size;
-	int max_bits;
+	int	i;
+	int	max_bits;
 
 	assign_index(a->top);
 	max_bits = 0;
 	while ((a->size - 1) >> max_bits)
 		max_bits++;
-    i = 0;
-    while( i < max_bits)
-    {
+	i = 0;
+	while (i < max_bits)
+	{
+		sort_radix(a, b, i);
+		i++;
+	}
+	return (2);
+}
+
+void	sort_radix(t_stack *a, t_stack *b, int i)
+{
+	int	j;
+	int	size;
+
 	size = a->size;
 	j = 0;
 	while (j < size)
 	{
 		if ((a->top->index >> i) & 1)
-			rotate_a(a,0);
-		else 
+			rotate_a(a, 0);
+		else
 			push_b(a, b);
 		j++;
 	}
-	while(b->top != NULL)
-		push_a(a,b);
-	i++;
-    }
-	return (2);
+	while (b->size > 0)
+		push_a (a, b);
 }

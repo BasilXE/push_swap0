@@ -17,7 +17,7 @@ long	ft_atoi(const char *nptr)
 	char		*str;
 	size_t		i;
 	int			s;
-	long			n;
+	long		n;
 
 	str = (char *)nptr;
 	n = 0;
@@ -40,6 +40,7 @@ long	ft_atoi(const char *nptr)
 	}
 	return (n * s);
 }
+
 int	ft_strcmp(const char *s1, const char *s2)
 {
 	size_t	i;
@@ -49,7 +50,8 @@ int	ft_strcmp(const char *s1, const char *s2)
 		i++;
 	return ((unsigned char) s1[i] - (unsigned char) s2[i]);
 }
-int		ft_putchar(char c)
+
+int	ft_putchar(char c)
 {
 	write (1, &c, 1);
 	return (0);

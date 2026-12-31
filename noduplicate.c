@@ -12,28 +12,29 @@
 
 #include "push_swap.h"
 
-int nodup(t_stack *a)
+int	nodup(t_stack *a)
 {
-    t_node *current;
-    t_node *two;
+	t_node	*current;
+	t_node	*two;
 
-    current = a->top;
-    while (current)
-    {
-        two = current->next;
-        while (two)
-        {
-            if (current->value == two->value)
-            {
-                write(2, "Error\n", 6);
-                return (9);
-            }
-            two = two->next;
-        }
-        current = current->next;
-    }
-    return (0);
+	current = a->top;
+	while (current)
+	{
+		two = current->next;
+		while (two)
+		{
+			if (current->value == two->value)
+			{
+				write(2, "Error\n", 6);
+				return (9);
+			}
+			two = two->next;
+		}
+		current = current->next;
+	}
+	return (0);
 }
+
 int	add_number(t_stack *a, char *str)
 {
 	long	n;
@@ -43,38 +44,41 @@ int	add_number(t_stack *a, char *str)
 		return (1);
 	return (push(a, (int)n));
 }
-void    frees(t_stack *a)
-{
 
-    t_node *current;
-    t_node *mext;
-
-    if (!a)
-        return ;
-    current = a->top;
-    while (current)
-    {
-        mext = current->next;
-        free (current);
-        current = mext;
-    }
-    a->top = NULL;
-    a->bottom = NULL;
-    a->size = 0;
-}
-void ft_final(t_stack *a, t_stack *b, int strategy, int bench_flag)
+void	frees(t_stack *a)
 {
-    if (strategy == 0)
-        write(2, "Error\n", 6);
-    else if (strategy == 8)
-        bench(5,5,compute_disorder(a));
-	else if (strategy == 9);
-    else
+	t_node	*current;
+	t_node	*mext;
+
+	if (!a)
+		return ;
+	current = a->top;
+	while (current)
 	{
-        execute(strategy, bench_flag, a, b);
+		mext = current->next;
+		free (current);
+		current = mext;
+	}
+	a->top = NULL;
+	a->bottom = NULL;
+	a->size = 0;
+}
+
+void	ft_final(t_stack *a, t_stack *b, int strategy, int bench_flag)
+{
+	if (strategy == 0)
+		write(2, "Error\n", 6);
+	else if (strategy == 8)
+		bench(5, 5, compute_disorder(a));
+	else if (strategy == 9)
+	{
+	}
+	else
+	{
+		execute(strategy, bench_flag, a, b);
 	}
 	frees (a);
 	frees (b);
-    free (a);
-    free (b);
+	free (a);
+	free (b);
 }

@@ -17,18 +17,19 @@ int	iffer(char *argv)
 	int	strategy;
 
 	strategy = 0;
-	if (ft_strcmp(argv,"--simple") == 0)
+	if (ft_strcmp(argv, "--simple") == 0)
 		strategy = 1;
-	else if (ft_strcmp(argv,"--complex") == 0)
+	else if (ft_strcmp(argv, "--complex") == 0)
 		strategy = 2;
-	else if (ft_strcmp(argv,"--medium") == 0)
+	else if (ft_strcmp(argv, "--medium") == 0)
 		strategy = 3;
-	else if (ft_strcmp(argv,"--adaptive") == 0)
+	else if (ft_strcmp(argv, "--adaptive") == 0)
 		strategy = 4;
-	if (ft_strcmp(argv,"--bench") == 0)
+	if (ft_strcmp(argv, "--bench") == 0)
 		strategy = 5;
 	return (strategy);
 }
+
 int	is_number(char *arg)
 {
 	int	i;
@@ -46,23 +47,24 @@ int	is_number(char *arg)
 	}
 	return (1);
 }
+
 int	inputchecker(t_stack *a, int argc, char **argv, int *bench)
 {
 	int	i;
 	int	st;
 	int	flag;
 
+	flag = 0;
 	i = argc - 1;
 	st = 4;
 	while (i > 0)
 	{
+		flag = iffer(argv[i]);
 		if (ft_strcmp(argv[i], "--bench") == 0)
 			*bench = 1;
-		else if ((flag = iffer(argv[i])) != 0)
+		else if (flag != 0)
 			st = flag;
-		else if (!is_number(argv[i]))
-			return (0);
-		else if (add_number(a,argv[i]) != 0)
+		else if (!process_arg(a, argv[i]))
 			return (0);
 		i--;
 	}
@@ -72,58 +74,29 @@ int	inputchecker(t_stack *a, int argc, char **argv, int *bench)
 		return (8);
 	return (st);
 }
-void    run_strategy(int strategy, t_stack *a, t_stack *b)
+
+void	run_strategy(int strategy, t_stack *a, t_stack *b)
 {
-    if (strategy == 4)
-        strategy = adaptive(a);
-    if (strategy == 1)
-        simple(a, b);
-    else if (strategy == 2)
-        radix(a, b);
-    else if (strategy == 3)
-        medium(a, b);
+	if (strategy == 4)
+		strategy = adaptive(a);
+	if (strategy == 1)
+		simple(a, b);
+	else if (strategy == 2)
+		radix(a, b);
+	else if (strategy == 3)
+		medium(a, b);
 }
 
-void    execute(int strategy, int bench_flag, t_stack *a, t_stack *b)
+void	execute(int strategy, int bench_flag, t_stack *a, t_stack *b)
 {
-    int     selected;
-    double  disorder;
+	int		selected;
+	double	disorder;
 
-    disorder = compute_disorder(a);
-    selected = strategy;
-    if (strategy == 4)
-        selected = adaptive(a);
-    run_strategy(selected, a, b);
-    if (bench_flag == 1)
-        bench(strategy, selected, disorder);
-}
-
-void    ft_pushswap(int argc, char **argv)
-{
-    t_stack *a;
-    t_stack *b;
-    int     strategy;
-    int     bench_flag;
-
-    a = malloc(sizeof(t_stack));
-	if (!a)
-		return ;
-    b = malloc(sizeof(t_stack));
-    if (!b)
-	{
-		free (a);
-		return ;
-	}
-    init_stack(a, b);
-    init_count();
-    bench_flag = 0;
-    strategy = inputchecker(a, argc, argv, &bench_flag);
-    ft_final(a,b,strategy,bench_flag);
-}
-
-
-#include <stdio.h>
-int main(int argc, char **argv)
-{
-	ft_pushswap(argc, argv);
+	disorder = compute_disorder(a);
+	selected = strategy;
+	if (strategy == 4)
+		selected = adaptive(a);
+	run_strategy(selected, a, b);
+	if (bench_flag == 1)
+		bench(strategy, selected, disorder);
 }
