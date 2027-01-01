@@ -12,16 +12,24 @@
 
 #include "push_swap.h"
 
+void	shift_up(t_stack *s)
+{
+	t_node	*n;
+
+	n = s->top;
+	s->top = n->next;
+	s->top->prev = NULL;
+	n->next = NULL;
+	n->prev = s->bottom;
+	s->bottom->next = n;
+	s->bottom = n;
+}
+
 void	rotate_a(t_stack *a, int m)
 {
-	int	index;
-
-	if (!a->top || a->size < 2)
+	if (a->size < 2)
 		return ;
-	index = a->top->index;
-	if (pushbottom(a, a->top->value) == 0)
-		pop(a);
-	a->bottom->index = index;
+	shift_up(a);
 	if (m == 0)
 	{
 		write(1, "ra\n", 3);
@@ -31,14 +39,9 @@ void	rotate_a(t_stack *a, int m)
 
 void	rotate_b(t_stack *b, int m)
 {
-	int	index;
-
-	if (!b->top || b->size < 2)
+	if (b->size < 2)
 		return ;
-	index = b->top->index;
-	if (pushbottom (b, b->top->value) == 0)
-		pop(b);
-	b->bottom->index = index;
+	shift_up(b);
 	if (m == 0)
 	{
 		write(1, "rb\n", 3);

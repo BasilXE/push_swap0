@@ -55,20 +55,24 @@ int	push(t_stack *stack, int val)
 	return (0);
 }
 
-void	pop(t_stack *stack)
+void	move_top(t_stack *src, t_stack *dst)
 {
-	t_node	*t;
+	t_node	*n;
 
-	if (!stack->top)
-		return ;
-	t = stack->top;
-	stack->top = stack->top->next;
-	if (!stack->top)
-		stack->bottom = NULL;
+	n = src->top;
+	src->top = n->next;
+	if (src->top)
+		src->top->prev = NULL;
 	else
-		stack->top->prev = NULL;
-	free(t);
-	stack->size--;
+		src->bottom = NULL;
+	src->size--;
+	n->next = dst->top;
+	if (dst->top)
+		dst->top->prev = n;
+	else
+		dst->bottom = n;
+	dst->top = n;
+	dst->size++;
 }
 
 void	init_count(void)

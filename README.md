@@ -117,15 +117,16 @@ The project implements four strategies. The complexity classes below describe th
 
 ### 1. Simple strategy — `O(n²)`
 
-The simple strategy is an adaptation of **Insertion sort** for the two-stack Push_swap environment.
-
-The simple strategy is the baseline approach. It uses direct stack operations to move values toward their required sorted positions. Its quadratic operation-cost class makes it the straightforward strategy in the set of available algorithms and provides the low-complexity branch used by the adaptive strategy.
+**Simple (selection sort):** while more than 3 values remain in `a`, rotate the
+minimum to the top by the shortest way and `pb` it. Sort the last 3, then `pa`
+everything. Each value costs at most about n/2 + 1 operations: O(n²).
 
 ### 2. Medium strategy — `O(n√n)`
 
-The medium strategy is an adaptation of **Chunk-based** for the two-stack Push_swap environment.
-
-The medium strategy provides an intermediate operation-cost class between the simple and complex strategies. It uses a more structured sorting approach to organize the work performed on the two stacks. This gives the program a middle strategy for inputs whose disorder does not call for the highest-complexity strategy.
+**Medium (chunks):** values are ranked and split into about √n chunks. Each chunk
+needs one pass over `a` (at most n operations): O(n√n). Returning to `a`, the
+next largest value is within about one chunk of the top of `b`, so each value
+costs O(√n). Total: O(n√n).
 
 ### 3. Complex strategy — `O(n log n)`
 
@@ -146,6 +147,7 @@ The adaptive strategy measures the disorder of the initial stack before executin
 | `disorder ≥ 0.5` | Complex | `O(n log n)` |
 
 The thresholds divide the disorder range into three non-overlapping cases and associate each case with its required complexity class. The strategy can therefore be selected from the initial arrangement of the values rather than relying only on the number of input elements.
+
 
 ### Disorder calculation
 

@@ -1,0 +1,5 @@
+[bench] disorder: 45.62%
+[bench] strategy: adaptive / O(n√n)
+[bench] total_ops: 870
+[bench] sa: 0 sb: 0 ss: 0 pa: 100 pb: 100
+[bench] ra: 450 rb: 116 rr: 0 rra: 0 rrb: 104 rrr: 0

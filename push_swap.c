@@ -70,8 +70,6 @@ int	inputchecker(t_stack *a, int argc, char **argv, int *bench)
 	}
 	if (nodup(a) == 9)
 		return (9);
-	if (compute_disorder(a) == 0)
-		return (8);
 	return (st);
 }
 
@@ -96,7 +94,10 @@ void	execute(int strategy, int bench_flag, t_stack *a, t_stack *b)
 	selected = strategy;
 	if (strategy == 4)
 		selected = adaptive(a);
-	run_strategy(selected, a, b);
+	if (disorder > 0 && strategy == 4 && a->size <= 5)
+		simple(a, b);
+	else if (disorder > 0)
+		run_strategy(selected, a, b);
 	if (bench_flag == 1)
 		bench(strategy, selected, disorder);
 }

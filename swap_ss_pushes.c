@@ -62,11 +62,8 @@ void	push_a(t_stack *a, t_stack *b)
 {
 	if (!b->top)
 		return ;
-	if (push(a, b->top->value) != 0)
-		return ;
-	a->top->index = b->top->index;
-	pop (b);
-	write (1, "pa\n", 3);
+	move_top(b, a);
+	write(1, "pa\n", 3);
 	count_op(4);
 }
 
@@ -74,10 +71,7 @@ void	push_b(t_stack *a, t_stack *b)
 {
 	if (!a->top)
 		return ;
-	if (push (b, a->top->value) != 0)
-		return ;
-	b->top->index = a->top->index;
-	pop (a);
-	write (1, "pb\n", 3);
+	move_top(a, b);
+	write(1, "pb\n", 3);
 	count_op(5);
 }

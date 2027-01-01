@@ -12,16 +12,24 @@
 
 #include "push_swap.h"
 
+void	shift_down(t_stack *s)
+{
+	t_node	*n;
+
+	n = s->bottom;
+	s->bottom = n->prev;
+	s->bottom->next = NULL;
+	n->prev = NULL;
+	n->next = s->top;
+	s->top->prev = n;
+	s->top = n;
+}
+
 void	reverse_a(t_stack *a, int m)
 {
-	int	index;
-
-	if (a->top == NULL || a->top->next == NULL)
+	if (a->size < 2)
 		return ;
-	index = a->bottom->index;
-	if (push (a, a->bottom->value) == 0)
-		popbottom(a);
-	a->top->index = index;
+	shift_down(a);
 	if (m == 0)
 	{
 		write(1, "rra\n", 4);
@@ -31,14 +39,9 @@ void	reverse_a(t_stack *a, int m)
 
 void	reverse_b(t_stack *b, int m)
 {
-	int	index;
-
-	if (b->top == NULL || b->top->next == NULL)
+	if (b->size < 2)
 		return ;
-	index = b->bottom->index;
-	if (push(b, b->bottom->value) == 0)
-		popbottom(b);
-	b->top->index = index;
+	shift_down(b);
 	if (m == 0)
 	{
 		write(1, "rrb\n", 4);
@@ -54,41 +57,3 @@ void	reverse_rrr(t_stack *a, t_stack *b)
 	write (1, "rrr\n", 4);
 }
 
-void	popbottom(t_stack *stack)
-{
-	t_node	*t;
-
-	if (!stack->bottom)
-		return ;
-	t = stack->bottom;
-	stack->bottom = stack->bottom->prev;
-	if (!stack->bottom)
-	{
-		stack->top = NULL;
-	}
-	else
-	{
-		stack->bottom->next = NULL;
-	}
-	stack->size--;
-	free (t);
-}
-
-int	pushbottom(t_stack *stack, int val)
-{
-	t_node	*node;
-
-	node = new_node(val);
-	if (!node)
-		return (9);
-	if (!stack->bottom)
-		stack->top = node;
-	else
-	{
-		node->prev = stack->bottom;
-		stack->bottom->next = node;
-	}
-	stack->bottom = node;
-	stack->size++;
-	return (0);
-}

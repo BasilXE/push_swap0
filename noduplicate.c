@@ -68,12 +68,7 @@ void	ft_final(t_stack *a, t_stack *b, int strategy, int bench_flag)
 {
 	if (strategy == 0)
 		write(2, "Error\n", 6);
-	else if (strategy == 8)
-		bench(5, 5, compute_disorder(a));
-	else if (strategy == 9)
-	{
-	}
-	else
+	else if (strategy != 9)
 	{
 		execute(strategy, bench_flag, a, b);
 	}

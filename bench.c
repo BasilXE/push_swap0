@@ -32,7 +32,7 @@ void	bench_disorder(double dis)
 {
 	int	value;
 
-	value = (int)(dis * 10000);
+	value = (int)(dis * 10000 + 0.5);
 	bench_num(value / 100);
 	write(2, ".", 1);
 	if (value % 100 < 10)
@@ -56,7 +56,7 @@ void	bench_strategy(int strategy, int selected)
 	if (strategy == 1)
 		write (2, "simple / O(n2)", 14);
 	if (strategy == 3)
-		write (2, "medium / O(n√n)", sizeof("medium / O(n√n)"));
+		write (2, "medium / O(n√n)", 17);
 	if (strategy == 2)
 		write (2, "complex / O(n log n)", 20);
 }
@@ -91,7 +91,7 @@ void	bench_op(void)
 	bench_num(count->op[6]);
 	write(2, " rb: ", 5);
 	bench_num(count->op[7]);
-	write(2, " rr: ", 6);
+	write(2, " rr: ", 5);
 	bench_num(count->op[8]);
 	write(2, " rra: ", 6);
 	bench_num(count->op[9]);

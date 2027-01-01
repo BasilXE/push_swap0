@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   extrafunction.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohajeer <mohajeer@student.42.fr>          +#+  +:+       +#+        */
+/*   By: basayoub <basayoub@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 12:18:23 by mohajeer          #+#    #+#             */
-/*   Updated: 2026/12/31 15:16:48 by mohajeer         ###   ########.fr       */
+/*   Updated: 2027/01/01 10:37:39 by basayoub         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ int	process_arg(t_stack *a, char *arg)
 	char	**split;
 	int		i;
 	int		count;
+	int		ok;
 
 	split = ft_split(arg, ' ');
 	if (!split)
@@ -63,15 +64,16 @@ int	process_arg(t_stack *a, char *arg)
 	count = 0;
 	while (split[count])
 		count++;
+	ok = (count > 0);
 	i = count - 1;
-	while (i >= 0)
+	while (ok && i >= 0)
 	{
 		if (!is_number(split[i]) || add_number(a, split[i]) != 0)
-			return (free_split(split, count), 0);
+			ok = 0;
 		i--;
 	}
 	free_split(split, count);
-	return (1);
+	return (ok);
 }
 
 int	main(int argc, char **argv)

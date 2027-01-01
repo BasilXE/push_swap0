@@ -12,11 +12,11 @@
 
 #include "push_swap.h"
 
-int	count_mistakes(t_stack *a)
+long long	count_mistakes(t_stack *a)
 {
 	t_node	*temp;
 	t_node	*next;
-	int		mistakes;
+	long long		mistakes;
 
 	mistakes = 0;
 	temp = a->top;
@@ -41,7 +41,7 @@ double	compute_disorder(t_stack *a)
 
 	if (!a || a->size < 2)
 		return (0);
-	total_pairs = (a->size * (a->size - 1)) / 2;
+	total_pairs = (long long)a->size * (a->size - 1) / 2;
 	mistakes = count_mistakes(a);
 	return ((double)mistakes / total_pairs);
 }
